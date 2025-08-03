@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Case Details</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h2>Case Details</h2>
+
+        <p><strong>Case Type:</strong> {{ case_type }}</p>
+        <p><strong>Case Number:</strong> {{ case_number }}</p>
+        <p><strong>Filing Year:</strong> {{ filing_year }}</p>
+
+        <p><strong>Latest Orders/Judgments:</strong></p>
+        <div class="pdf-link">
+            <a href="#" download>Download Latest Order (Simulated)</a>
+        </div>
+
+        <p><strong>Raw Response:</strong></p>
+        <div style="background: #f4f4f4; padding: 10px; border: 1px solid #ccc;">
+            {{ raw_response }}
+        </div>
+    </div>
+</body>
+</html>

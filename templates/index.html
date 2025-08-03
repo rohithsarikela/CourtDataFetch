@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Court Data Fetcher</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h2>Court Data Fetcher</h2>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            {% for category, message in messages %}
+              <div class="flash {{ category }}">{{ message }}</div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+        <form method="POST">
+            <label>Case Type:</label>
+            <input type="text" name="case_type" required>
+
+            <label>Case Number:</label>
+            <input type="text" name="case_number" required>
+
+            <label>Filing Year:</label>
+            <input type="text" name="filing_year" required>
+
+            <label>Enter CAPTCHA (manually):</label>
+            <input type="text" name="captcha" required>
+
+            <label><strong>Select Data Source:</strong></label><br>
+            <input type="radio" name="data_source" value="dummy" checked> Dummy Data<br>
+            <input type="radio" name="data_source" value="real"> Real Court Data<br><br>
+
+            <button type="submit">Fetch Case Data</button>
+        </form>
+    </div>
+</body>
+</html>
